@@ -1,0 +1,451 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: #f2f2f2;
+    font-family: Arial, sans-serif;
+}
+
+.page {
+    display: flex;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.canvas {
+    position: relative;
+
+    width: 500px;
+    height: 380px;
+    margin: 0;
+
+    transition: .3s ease;
+
+    perspective: 800px;
+}
+
+.box_front {
+    position: relative;
+
+    overflow: hidden;
+
+    width: 500px;
+    height: 380px;
+
+    background: skyblue;
+    box-shadow: 0 -400px 300px -300px steelblue inset;
+
+    animation: sky-cycle 24s linear infinite;
+}
+
+/*
+    Стани неба:
+    День:  skyblue + steelblue inset
+    Вечір: darkslateblue + orangered inset
+    Ніч:   darkslateblue + transparent inset
+*/
+@keyframes sky-cycle {
+    0%, 18% {
+        background: skyblue;
+        box-shadow: 0 -400px 300px -300px steelblue inset;
+    }
+
+    34%, 48% {
+        background: darkslateblue;
+        box-shadow: 0 -400px 300px -300px orangered inset;
+    }
+
+    64%, 82% {
+        background: darkslateblue;
+        box-shadow: 0 -400px 300px -300px transparent inset;
+    }
+
+    100% {
+        background: skyblue;
+        box-shadow: 0 -400px 300px -300px steelblue inset;
+    }
+}
+
+.ship::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100px;
+    height: 20px;
+
+    content: '';
+
+    border-radius: 0 0 0 20px;
+    background: #e25c45;
+}
+
+.ship::before {
+    position: absolute;
+    top: 0;
+    left: 10px;
+
+    width: 65px;
+    height: 16px;
+
+    content: '';
+
+    border-radius: 20px 0 0 0;
+    background: #fff;
+}
+
+.ship {
+    position: absolute;
+    right: -115px;
+    bottom: 30px;
+
+    width: 100px;
+    height: 36px;
+
+    animation: ship-move 16s linear infinite;
+}
+
+@keyframes ship-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-620px);
+    }
+}
+
+.ship_smokestack {
+    position: absolute;
+    bottom: 36px;
+    left: 45px;
+
+    width: 10px;
+    height: 17px;
+
+    background: #a18e6e;
+}
+
+.ship_window {
+    position: absolute;
+    top: 6px;
+    left: 40px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #a18e6e;
+    box-shadow: 13px 0 0 0 #a18e6e, -13px 0 0 0 #a18e6e;
+}
+
+.smoke div {
+    position: absolute;
+    z-index: 2;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #fff;
+
+    opacity: 0;
+    transform: translate(0, 0) scale(.4);
+    animation: smoke-puff 2.6s ease-out infinite;
+}
+
+.smoke-1 {
+    top: -25px;
+    right: 44px;
+    animation-delay: 0s;
+}
+
+.smoke-2 {
+    top: -25px;
+    right: 42px;
+    animation-delay: .65s;
+}
+
+.smoke-3 {
+    top: -25px;
+    right: 49px;
+    animation-delay: 1.3s;
+}
+
+@keyframes smoke-puff {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.4);
+    }
+
+    15% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: 0;
+        /* Корабель рухається справа наліво, тому дим має відноситися назад — вправо */
+        transform: translate(36px, -44px) scale(3.2);
+    }
+}
+
+.sun {
+    position: absolute;
+    top: 30px;
+    right: 50%;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+    background: #ffcf11;
+    box-shadow: 0 0 100px #ffdf05;
+
+    animation: sun-spin 8s linear infinite;
+}
+
+.sun-wrapper {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    transform-origin: bottom center;
+    animation: sun-orbit 24s linear infinite;
+}
+
+@keyframes sun-orbit {
+    0% {
+        transform: rotate(-85deg);
+    }
+
+    50% {
+        transform: rotate(85deg);
+    }
+
+    100% {
+        transform: rotate(275deg);
+    }
+}
+
+@keyframes sun-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.sun div {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+
+    width: 3px;
+    height: 116px;
+    margin-left: -1.5px;
+
+    background: transparent;
+}
+
+.sun div::before,
+.sun div::after {
+    position: absolute;
+    left: 0;
+
+    width: 3px;
+    height: 13px;
+
+    content: '';
+
+    border-radius: 3px;
+    background: #ffcf11;
+}
+
+.sun div::before {
+    top: 0;
+}
+
+.sun div::after {
+    bottom: 0;
+}
+
+.sun div:nth-child(2) {
+    transform: rotate(18deg);
+}
+
+.sun div:nth-child(3) {
+    transform: rotate(36deg);
+}
+
+.sun div:nth-child(4) {
+    transform: rotate(54deg);
+}
+
+.sun div:nth-child(5) {
+    transform: rotate(72deg);
+}
+
+.sun div:nth-child(6) {
+    transform: rotate(90deg);
+}
+
+.sun div:nth-child(7) {
+    transform: rotate(-18deg);
+}
+
+.sun div:nth-child(8) {
+    transform: rotate(-36deg);
+}
+
+.sun div:nth-child(9) {
+    transform: rotate(-54deg);
+}
+
+.sun div:nth-child(10) {
+    transform: rotate(-72deg);
+}
+
+.cloud {
+    position: absolute;
+    left: -220px;
+
+    width: 200px;
+    height: 60px;
+
+    opacity: .8;
+    border-radius: 200px;
+    background: #fff;
+
+    animation-name: cloud-move;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.cloud:before,
+.cloud:after {
+    position: absolute;
+    top: -15px;
+    left: 10px;
+
+    width: 100px;
+    height: 80px;
+
+    content: '';
+
+    border-radius: 100px;
+    background: #fff;
+}
+
+.cloud:after {
+    top: -55px;
+    right: 15px;
+    left: auto;
+
+    width: 120px;
+    height: 120px;
+}
+
+.cloud-1 {
+    top: 10px;
+    opacity: .55;
+    transform: scale(.45) rotate(2deg);
+    animation-duration: 35s;
+    animation-delay: -10s;
+}
+
+.cloud-2 {
+    top: 55px;
+    opacity: .65;
+    transform: scale(.62) rotate(-5deg);
+    animation-duration: 28s;
+    animation-delay: -20s;
+}
+
+.cloud-3 {
+    top: 120px;
+    opacity: .78;
+    transform: scale(.85) rotate(4deg);
+    animation-duration: 22s;
+    animation-delay: -7s;
+}
+
+.cloud-4 {
+    top: 175px;
+    opacity: .9;
+    transform: scale(1.1) rotate(-3deg);
+    animation-duration: 16s;
+    animation-delay: -3s;
+}
+
+@keyframes cloud-move {
+    from {
+        left: -230px;
+    }
+
+    to {
+        left: 560px;
+    }
+}
+
+.sea {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 40px;
+
+    opacity: .8;
+    background: #2a94d6;
+}
+
+.sea::before {
+    position: absolute;
+    top: 8px;
+    left: -80px;
+
+    width: 660px;
+    height: 2px;
+
+    content: '';
+
+    opacity: .35;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, .8) 0,
+        rgba(255, 255, 255, .8) 35px,
+        transparent 35px,
+        transparent 80px
+    );
+
+    animation: waves 5s linear infinite;
+}
+
+.sea::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 10px;
+
+    content: '';
+
+    background: #1d7fbb;
+}
+
+@keyframes waves {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(64px);
+    }
+}
